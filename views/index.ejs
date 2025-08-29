@@ -1,0 +1,319 @@
+<%- include('partials/header') %>
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="hero-content">
+                    <h1 class="nepali-font">कला</h1>
+                    <div id="typed-wrapper">
+                        <span id="typed"></span>
+                    </div>
+                    <p class="hero-desc">Discover unique artworks from talented young artists across Nepal. Affordable prices, extraordinary talent.</p>
+                    <div class="hero-buttons">
+                        <a href="#arts-section" class="btn btn-primary">Explore Arts</a>
+                        <a href="/register" class="btn btn-outline">Become an Artist</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hero-image">
+                    <img src="/images/hero-illustration.png" alt="Art Illustration" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h2 class="stat-number" data-count="<%= totalViews %>">0</h2>
+                        <p class="stat-title">Site Visitors</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h2 class="stat-number" data-count="<%= artCounts.total %>">0</h2>
+                        <p class="stat-title">Total Artworks</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shopping-bag"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h2 class="stat-number" data-count="<%= artCounts.sold %>">0</h2>
+                        <p class="stat-title">Arts Sold</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-user-artist"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h2 class="stat-number" data-count="<%= artistCount %>">0</h2>
+                        <p class="stat-title">Active Artists</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Arts Section -->
+<section class="arts-section" id="arts-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Browse Artworks</h2>
+            <div class="divider"></div>
+            <p>Discover unique pieces created by young talented artists</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="Portrait">Portraits</button>
+            <button class="filter-btn" data-filter="Landscape">Landscapes</button>
+            <button class="filter-btn" data-filter="Abstract">Abstract</button>
+            <button class="filter-btn" data-filter="Digital">Digital Art</button>
+        </div>
+        
+        <div class="row art-grid">
+            <% if (arts && arts.length > 0) { %>
+                <% arts.forEach(function(art) { %>
+                    <div class="col-lg-3 col-md-4 col-sm-6 art-item" data-type="<%= art.type %>">
+                        <div class="art-card">
+                            <div class="art-image">
+                                <img src="<%= art.image_url %>" alt="<%= art.title %>">
+                                <div class="art-overlay">
+                                    <a href="/art/<%= art.art_id %>" class="art-link">View Details</a>
+                                </div>
+                            </div>
+                            <div class="art-info">
+                                <h3 class="art-title"><%= art.title %></h3>
+                                <p class="art-artist">By <%= art.artist_name %></p>
+                                <div class="art-price-action">
+                                    <p class="art-price">Rs. <%= art.price %></p>
+                                    <button class="add-to-cart-btn" data-art-id="<%= art.art_id %>">
+                                        <i class="fas fa-cart-plus"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12 text-center">
+                    <div class="no-arts-message">
+                        <i class="fas fa-palette fa-3x"></i>
+                        <h3>No artworks available at the moment</h3>
+                        <p>Please check back later or contact us to know more.</p>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Artists Section -->
+<section class="featured-artists">
+    <div class="container">
+        <div class="section-title">
+            <h2>Featured Artists</h2>
+            <div class="divider"></div>
+            <p>Meet the talented minds behind our beautiful artworks</p>
+        </div>
+        
+        <div class="swiper-container artist-slider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="artist-card">
+                        <div class="artist-image">
+                            <img src="/uploads/artists/artist1.jpg" alt="Aarav Sharma">
+                        </div>
+                        <div class="artist-info">
+                            <h3>Aarav Sharma</h3>
+                            <p>Portraits</p>
+                            <a href="/artist/1" class="btn btn-sm btn-outline">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="artist-card">
+                        <div class="artist-image">
+                            <img src="/uploads/artists/artist2.jpg" alt="Priya Patel">
+                        </div>
+                        <div class="artist-info">
+                            <h3>Priya Patel</h3>
+                            <p>Landscapes</p>
+                            <a href="/artist/2" class="btn btn-sm btn-outline">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="artist-card">
+                        <div class="artist-image">
+                            <img src="/uploads/artists/artist3.jpg" alt="Rohan Thapa">
+                        </div>
+                        <div class="artist-info">
+                            <h3>Rohan Thapa</h3>
+                            <p>Abstract</p>
+                            <a href="/artist/3" class="btn btn-sm btn-outline">View Profile</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="/artists" class="btn btn-primary">View All Artists</a>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+    <div class="container">
+        <div class="section-title">
+            <h2>How It Works</h2>
+            <div class="divider"></div>
+            <p>Simple process to buy arts or become an artist</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Browse Arts</h3>
+                    <p>Explore our collection of unique artworks from young talented artists.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">
+                        <i class="fas fa-cart-plus"></i>
+                    </div>
+                    <h3>Add to Cart</h3>
+                    <p>Select the arts you like and add them to your shopping cart.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h3>Checkout</h3>
+                    <p>Fill in your details to complete the purchase process.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <div class="step-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Delivery</h3>
+                    <p>We'll contact you within 48 hours and deliver your art within a week.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+    <div class="container">
+        <div class="section-title">
+            <h2>What Customers Say</h2>
+            <div class="divider"></div>
+            <p>Hear from people who purchased from कला</p>
+        </div>
+        
+        <div class="swiper-container testimonial-slider">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">I was amazed by the quality of the artwork I received. The attention to detail was incredible, especially considering the affordable price.</p>
+                        <div class="testimonial-author">
+                            <img src="/images/testimonial1.jpg" alt="Customer">
+                            <div>
+                                <h4>Rahul Kumar</h4>
+                                <p>Art Enthusiast</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">The portrait I ordered exceeded my expectations. It makes a beautiful gift and the artist was so talented. Will definitely order again!</p>
+                        <div class="testimonial-author">
+                            <img src="/images/testimonial2.jpg" alt="Customer">
+                            <div>
+                                <h4>Anjali Shrestha</h4>
+                                <p>Regular Customer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-slide">
+                    <div class="testimonial-card">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-left"></i>
+                        </div>
+                        <p class="testimonial-text">The delivery was prompt and the artwork was carefully packaged. The piece looks even better in person than it did online!</p>
+                        <div class="testimonial-author">
+                            <img src="/images/testimonial3.jpg" alt="Customer">
+                            <div>
+                                <h4>Dipesh Poudel</h4>
+                                <p>First-time Buyer</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action Section -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2>Are You an Artist?</h2>
+            <p>Join our platform to showcase your talent and sell your artwork to art enthusiasts across the country.</p>
+            <a href="/register" class="btn btn-primary">Register Now</a>
+        </div>
+    </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,263 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+    <div class="container">
+        <h1 class="page-title">Our Artists</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Artists</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Artists Section -->
+<section class="artists-section">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2 class="animate fade-in">Meet Our Talented Artists</h2>
+            <div class="divider mx-auto animate fade-in delay-100"></div>
+            <p class="animate fade-in delay-200">Discover the creative minds behind our unique collection of artworks</p>
+        </div>
+        
+        <!-- Artist Search and Filter -->
+        <div class="artist-filter animate fade-in delay-300">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form class="search-form mb-4" action="/artists" method="GET">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="search" placeholder="Search artists..." value="<%= locals.searchQuery || '' %>">
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="filter-buttons">
+                <button class="filter-btn <%= !locals.specialtyFilter ? 'active' : '' %>" data-filter="all">All</button>
+                <% if (locals.specialties && specialties.length > 0) { %>
+                    <% specialties.forEach(function(specialty) { %>
+                        <button class="filter-btn <%= locals.specialtyFilter === specialty ? 'active' : '' %>" data-filter="<%= specialty %>"><%= specialty %></button>
+                    <% }); %>
+                <% } else { %>
+                    <button class="filter-btn" data-filter="Portrait">Portrait</button>
+                    <button class="filter-btn" data-filter="Landscape">Landscape</button>
+                    <button class="filter-btn" data-filter="Abstract">Abstract</button>
+                    <button class="filter-btn" data-filter="Digital">Digital Art</button>
+                    <button class="filter-btn" data-filter="Traditional">Traditional</button>
+                <% } %>
+            </div>
+        </div>
+        
+        <!-- Artists Grid -->
+        <div class="row artist-grid">
+            <% if (locals.artists && artists.length > 0) { %>
+                <% artists.forEach(function(artist, index) { %>
+                    <div class="col-lg-3 col-md-4 col-sm-6 artist-item" data-specialty="<%= artist.specialty %>">
+                        <div class="artist-card animate scale-in delay-<%= index * 100 %>">
+                            <div class="artist-image">
+                                <img src="<%= artist.profile_image || '/images/default-artist.jpg' %>" alt="<%= artist.name %>">
+                                <div class="artist-overlay">
+                                    <a href="/artist/<%= artist.artist_id %>" class="artist-link">View Profile</a>
+                                </div>
+                            </div>
+                            <div class="artist-info">
+                                <h3 class="artist-name"><%= artist.name %></h3>
+                                <p class="artist-specialty"><%= artist.specialty %></p>
+                                <div class="artist-stats">
+                                    <span><i class="fas fa-palette"></i> <%= artist.art_count %> Arts</span>
+                                    <span><i class="fas fa-star"></i> <%= artist.rating %></span>
+                                </div>
+                                <a href="/artist/<%= artist.artist_id %>" class="btn btn-sm btn-outline-primary mt-3">View Profile</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12">
+                    <div class="no-artists-message text-center py-5">
+                        <i class="fas fa-user-slash fa-4x mb-3"></i>
+                        <h3>No Artists Found</h3>
+                        <p>
+                            <% if (locals.searchQuery) { %>
+                                No artists match your search criteria. Try a different search term.
+                            <% } else if (locals.specialtyFilter) { %>
+                                No artists found in this specialty at the moment.
+                            <% } else { %>
+                                No artists available at the moment. Please check back later.
+                            <% } %>
+                        </p>
+                        <a href="/artists" class="btn btn-primary mt-3">View All Artists</a>
+                    </div>
+                </div>
+            <% } %>
+        </div>
+        
+        <!-- Pagination -->
+        <% if (locals.artists && artists.length > 0 && locals.pagination) { %>
+            <div class="pagination-container animate fade-in">
+                <ul class="pagination justify-content-center">
+                    <% if (pagination.currentPage > 1) { %>
+                        <li class="page-item">
+                            <a class="page-link" href="/artists?page=<%= pagination.currentPage - 1 %><%= locals.searchQuery ? '&search=' + searchQuery : '' %><%= locals.specialtyFilter ? '&specialty=' + specialtyFilter : '' %>" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    <% } else { %>
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Previous">
+                                <span aria-hidden="true">&laquo;</span>
+                            </a>
+                        </li>
+                    <% } %>
+                    
+                    <% for(let i = 1; i <= pagination.totalPages; i++) { %>
+                        <li class="page-item <%= pagination.currentPage === i ? 'active' : '' %>">
+                            <a class="page-link" href="/artists?page=<%= i %><%= locals.searchQuery ? '&search=' + searchQuery : '' %><%= locals.specialtyFilter ? '&specialty=' + specialtyFilter : '' %>"><%= i %></a>
+                        </li>
+                    <% } %>
+                    
+                    <% if (pagination.currentPage < pagination.totalPages) { %>
+                        <li class="page-item">
+                            <a class="page-link" href="/artists?page=<%= pagination.currentPage + 1 %><%= locals.searchQuery ? '&search=' + searchQuery : '' %><%= locals.specialtyFilter ? '&specialty=' + specialtyFilter : '' %>" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    <% } else { %>
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" aria-label="Next">
+                                <span aria-hidden="true">&raquo;</span>
+                            </a>
+                        </li>
+                    <% } %>
+                </ul>
+            </div>
+        <% } %>
+    </div>
+</section>
+
+<!-- Become an Artist Section -->
+<section class="become-artist-section bg-light">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <div class="become-artist-content animate fade-in">
+                    <h2>Want to Join Our Artist Community?</h2>
+                    <p>Are you a talented artist looking to showcase your artwork to a wider audience? Join कला today and gain access to our growing community of art enthusiasts.</p>
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-check-circle"></i> Showcase your artwork to thousands of visitors</li>
+                        <li><i class="fas fa-check-circle"></i> Sell your art directly to customers</li>
+                        <li><i class="fas fa-check-circle"></i> Connect with other artists and grow your network</li>
+                        <li><i class="fas fa-check-circle"></i> Gain exposure and build your reputation</li>
+                        <li><i class="fas fa-check-circle"></i> Receive fair compensation for your work</li>
+                    </ul>
+                    <a href="/register" class="btn btn-primary">Register as an Artist</a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="become-artist-image animate slide-right">
+                    <img src="/images/artist-illustration.png" alt="Become an Artist" class="img-fluid">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Artist Testimonials -->
+<section class="artist-testimonials">
+    <div class="container">
+        <div class="section-title text-center">
+            <h2 class="animate fade-in">What Artists Say About Us</h2>
+            <div class="divider mx-auto animate fade-in delay-100"></div>
+            <p class="animate fade-in delay-200">Hear from artists who have found success on our platform</p>
+        </div>
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="testimonial-carousel swiper-container">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <div class="testimonial-card animate fade-in delay-300">
+                                <div class="testimonial-image">
+                                    <img src="/images/artists/testimonial1.jpg" alt="Artist">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>"Joining कला was the best decision for my art career. The platform has helped me reach new clients and build my reputation as an artist."</p>
+                                    <div class="testimonial-author">
+                                        <h4>Sunita Tamang</h4>
+                                        <p>Portrait Artist</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card animate fade-in delay-400">
+                                <div class="testimonial-image">
+                                    <img src="/images/artists/testimonial2.jpg" alt="Artist">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>"As a young artist, I was struggling to find a platform to showcase my work. कला not only provided me with exposure but also helped me grow my skills."</p>
+                                    <div class="testimonial-author">
+                                        <h4>Raj Gurung</h4>
+                                        <p>Abstract Artist</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="swiper-slide">
+                            <div class="testimonial-card animate fade-in delay-500">
+                                <div class="testimonial-image">
+                                    <img src="/images/artists/testimonial3.jpg" alt="Artist">
+                                </div>
+                                <div class="testimonial-content">
+                                    <p>"The team at कला has been incredibly supportive throughout my journey. They provide fair compensation and connect me with the right clients."</p>
+                                    <div class="testimonial-author">
+                                        <h4>Anisha Shah</h4>
+                                        <p>Digital Artist</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    // Filter artists by specialty
+    document.addEventListener('DOMContentLoaded', function() {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const artistItems = document.querySelectorAll('.artist-item');
+        
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                // Filter the artist items
+                artistItems.forEach(item => {
+                    if (filter === 'all') {
+                        item.style.display = 'block';
+                    } else if (item.getAttribute('data-specialty') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

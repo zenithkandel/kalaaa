@@ -1,0 +1,123 @@
+/* Theme variables for light mode */
+:root {
+    --primary-color: #5e35b1;
+    --secondary-color: #7e57c2;
+    --accent-color: #9575cd;
+    --bg-color: #f5f5f5;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #757575;
+    --border-color: #e0e0e0;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Theme variables for dark mode */
+[data-theme="dark"] {
+    --primary-color: #7e57c2;
+    --secondary-color: #9575cd;
+    --accent-color: #b39ddb;
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-color: #f5f5f5;
+    --text-muted: #bdbdbd;
+    --border-color: #424242;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+/* Apply theme colors */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.navbar {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+
+.navbar-brand .nepali-font {
+    color: var(--primary-color);
+}
+
+.navbar-brand .tagline {
+    color: var(--text-muted);
+}
+
+.nav-link {
+    color: var(--text-color);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+    background-color: rgba(126, 87, 194, 0.1);
+}
+
+.stat-card,
+.art-card,
+.artist-card,
+.testimonial-card,
+.step-card {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow);
+}
+
+.stat-number {
+    color: var(--text-color);
+}
+
+.stat-title,
+.art-artist {
+    color: var(--text-muted);
+}
+
+.section-title h2 {
+    color: var(--text-color);
+}
+
+.section-title p {
+    color: var(--text-muted);
+}
+
+.art-price {
+    color: var(--text-color);
+}
+
+.filter-btn {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.hero-section {
+    background-color: var(--bg-color);
+}
+
+.hero-content h1 {
+    color: var(--primary-color);
+}
+
+#typed {
+    color: var(--secondary-color);
+}
+
+.hero-desc {
+    color: var(--text-muted);
+}
+
+/* Dark mode toggle */
+[data-theme="dark"] #theme-toggle-btn i {
+    content: "\f185"; /* sun icon */
+}
+
+/* Light mode toggle */
+#theme-toggle-btn i {
+    content: "\f186"; /* moon icon */
+}
